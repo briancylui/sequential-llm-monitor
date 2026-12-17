@@ -1,0 +1,537 @@
+{
+ "models": [
+  "gpt-4o (08-06)",
+  "gpt-4o (11-20)",
+  "gpt-4o-mini",
+  "Llama-3.1-8B"
+ ],
+ "calls": {
+  "gpt-4o (08-06)": 1200,
+  "gpt-4o (11-20)": 1200,
+  "gpt-4o-mini": 1200,
+  "Llama-3.1-8B": 600
+ },
+ "fingerprints_gpt-4o (08-06)": 8,
+ "fingerprints_gpt-4o (11-20)": 9,
+ "fingerprints_gpt-4o-mini": 30,
+ "fingerprints_Llama-3.1-8B": 1,
+ "noise_tv": {
+  "gpt-4o (08-06)": {
+   "median": 0.0002037713920495871,
+   "q90": 0.04674656005918645,
+   "max": 0.12009712694827875
+  },
+  "gpt-4o (11-20)": {
+   "median": 0.0,
+   "q90": 0.005279955975520254,
+   "max": 0.30176522387539734
+  },
+  "gpt-4o-mini": {
+   "median": 8.259177774838977e-08,
+   "q90": 0.009153463775769453,
+   "max": 0.08225839899972931
+  },
+  "Llama-3.1-8B": {
+   "median": 0.0,
+   "q90": 0.008993940655998973,
+   "max": 0.03121725086171367
+  }
+ },
+ "between_tv": {
+  "gpt-4o (08-06)": {
+   "gpt-4o (11-20)": 0.09552050306383308,
+   "gpt-4o-mini": 0.001968316305643289,
+   "Llama-3.1-8B": 0.8311929929904103
+  },
+  "gpt-4o (11-20)": {
+   "gpt-4o (08-06)": 0.09547403363053433,
+   "gpt-4o-mini": 0.1000012461485391,
+   "Llama-3.1-8B": 0.8644419006161277
+  },
+  "gpt-4o-mini": {
+   "gpt-4o (08-06)": 0.001968258123101291,
+   "gpt-4o (11-20)": 0.10000124960159594,
+   "Llama-3.1-8B": 0.7752458888817592
+  },
+  "Llama-3.1-8B": {
+   "gpt-4o (08-06)": 0.8310098517841914,
+   "gpt-4o (11-20)": 0.8661903702569376,
+   "gpt-4o-mini": 0.775236715915689
+  }
+ },
+ "identification": {
+  "gpt-4o (08-06)": {
+   "coverage": 0.98,
+   "coverage_se": 0.008082903768654764,
+   "mean_calls_to_singleton": 31.578231292517007,
+   "se_calls_to_singleton": 1.3200522377656607,
+   "median_calls_to_singleton": 26.0,
+   "identified_within_200": 0.98
+  },
+  "gpt-4o (11-20)": {
+   "coverage": 0.9933333333333333,
+   "coverage_se": 0.004698305447081342,
+   "mean_calls_to_singleton": 4.47986577181208,
+   "se_calls_to_singleton": 0.18776616235896026,
+   "median_calls_to_singleton": 4.0,
+   "identified_within_200": 0.9933333333333333
+  },
+  "gpt-4o-mini": {
+   "coverage": 0.98,
+   "coverage_se": 0.008082903768654764,
+   "mean_calls_to_singleton": 43.06802721088435,
+   "se_calls_to_singleton": 1.626420719752274,
+   "median_calls_to_singleton": 37.0,
+   "identified_within_200": 0.98
+  },
+  "Llama-3.1-8B": {
+   "coverage": 0.9933333333333333,
+   "coverage_se": 0.004698305447081342,
+   "mean_calls_to_singleton": 2.140939597315436,
+   "se_calls_to_singleton": 0.08842843954033891,
+   "median_calls_to_singleton": 2.0,
+   "identified_within_200": 0.9933333333333333
+  }
+ },
+ "detection": {
+  "Version Update": {
+   "Q Known SR": {
+    "100": {
+     "false_by_nu": 1.0,
+     "false_se": 0.0,
+     "mean_delay": 3.587548638132296,
+     "se_delay": 0.18304035571676766,
+     "detected_se": 0.0,
+     "runs": 257,
+     "bound": 1.2,
+     "median_delay": 3.0,
+     "detected": 1.0
+    },
+    "1000": {
+     "false_by_nu": 0.0,
+     "false_se": 0.0,
+     "mean_delay": 4.367892976588629,
+     "se_delay": 0.1887242460973634,
+     "detected_se": 0.0,
+     "runs": 299,
+     "bound": 0.12,
+     "median_delay": 3.0,
+     "detected": 1.0
+    }
+   },
+   "Surrogate SR": {
+    "100": {
+     "false_by_nu": 0.42,
+     "false_se": 0.028495613697550014,
+     "mean_delay": 9.216216216216216,
+     "se_delay": 0.6030024600641851,
+     "detected_se": 0.0,
+     "runs": 185,
+     "bound": 1.2,
+     "median_delay": 7.0,
+     "detected": 1.0
+    },
+    "1000": {
+     "false_by_nu": 0.016666666666666666,
+     "false_se": 0.007391185942027817,
+     "mean_delay": 15.375,
+     "se_delay": 0.7978683163317981,
+     "detected_se": 0.0,
+     "runs": 296,
+     "bound": 0.12,
+     "median_delay": 11.0,
+     "detected": 1.0
+    }
+   },
+   "Model-Free SR": {
+    "100": {
+     "false_by_nu": 0.5433333333333333,
+     "false_se": 0.02875889556422628,
+     "mean_delay": 3.732283464566929,
+     "se_delay": 0.2771218194212698,
+     "detected_se": 0.0,
+     "runs": 127,
+     "bound": 1.2,
+     "median_delay": 3.0,
+     "detected": 1.0
+    },
+    "1000": {
+     "false_by_nu": 0.0033333333333333335,
+     "false_se": 0.003327773140415986,
+     "mean_delay": 6.688963210702341,
+     "se_delay": 0.2598440899347096,
+     "detected_se": 0.0,
+     "runs": 299,
+     "bound": 0.12,
+     "median_delay": 6.0,
+     "detected": 1.0
+    }
+   },
+   "Q Known CUSUM": {
+    "100": {
+     "false_by_nu": 0.0,
+     "false_se": 0.0,
+     "mean_delay": 4.044368600682594,
+     "se_delay": 0.1914661891976282,
+     "detected_se": 0.0,
+     "runs": 293,
+     "bound": 1.2,
+     "median_delay": 3.0,
+     "detected": 1.0
+    },
+    "1000": {
+     "false_by_nu": 0.0,
+     "false_se": 0.0,
+     "mean_delay": 5.433333333333334,
+     "se_delay": 0.20983793360540046,
+     "detected_se": 0.0,
+     "runs": 300,
+     "bound": 0.12,
+     "median_delay": 5.0,
+     "detected": 1.0
+    }
+   },
+   "Surrogate CUSUM": {
+    "100": {
+     "false_by_nu": 0.0033333333333333335,
+     "false_se": 0.003327773140415986,
+     "mean_delay": 14.10738255033557,
+     "se_delay": 0.6853243344646133,
+     "detected_se": 0.0,
+     "runs": 298,
+     "bound": 1.2,
+     "median_delay": 11.0,
+     "detected": 1.0
+    },
+    "1000": {
+     "false_by_nu": 0.0,
+     "false_se": 0.0,
+     "mean_delay": 18.96989966555184,
+     "se_delay": 0.9229644413170485,
+     "detected_se": 0.0,
+     "runs": 299,
+     "bound": 0.12,
+     "median_delay": 14.0,
+     "detected": 1.0
+    }
+   },
+   "Model-Free CUSUM": {
+    "100": {
+     "false_by_nu": 0.0033333333333333335,
+     "false_se": 0.003327773140415986,
+     "mean_delay": 7.006666666666667,
+     "se_delay": 0.2667778475028352,
+     "detected_se": 0.0,
+     "runs": 300,
+     "bound": 1.2,
+     "median_delay": 6.0,
+     "detected": 1.0
+    },
+    "1000": {
+     "false_by_nu": 0.0,
+     "false_se": 0.0,
+     "mean_delay": 9.51,
+     "se_delay": 0.28902191574601027,
+     "detected_se": 0.0,
+     "runs": 300,
+     "bound": 0.12,
+     "median_delay": 8.5,
+     "detected": 1.0
+    }
+   }
+  },
+  "Cheaper Model": {
+   "Q Known SR": {
+    "100": {
+     "false_by_nu": 1.0,
+     "false_se": 0.0,
+     "mean_delay": 17.32972972972973,
+     "se_delay": 0.8528118708994831,
+     "detected_se": 0.0,
+     "runs": 185,
+     "bound": 1.2,
+     "median_delay": 15.0,
+     "detected": 1.0
+    },
+    "1000": {
+     "false_by_nu": 0.0,
+     "false_se": 0.0,
+     "mean_delay": 33.30067567567568,
+     "se_delay": 1.2021712675752267,
+     "detected_se": 0.0,
+     "runs": 296,
+     "bound": 0.12,
+     "median_delay": 29.0,
+     "detected": 1.0
+    }
+   },
+   "Surrogate SR": {
+    "100": {
+     "false_by_nu": 0.11666666666666667,
+     "false_se": 0.01853425257512475,
+     "mean_delay": 115.1556420233463,
+     "se_delay": 5.414475008209808,
+     "detected_se": 0.01815030370440858,
+     "runs": 257,
+     "bound": 1.2,
+     "median_delay": 99.0,
+     "detected": 0.9066147859922179
+    },
+    "1000": {
+     "false_by_nu": 0.006666666666666667,
+     "false_se": 0.0046983054470813275,
+     "mean_delay": 167.2173913043478,
+     "se_delay": 5.561204214783434,
+     "detected_se": 0.025992741666693905,
+     "runs": 299,
+     "bound": 0.12,
+     "median_delay": 168.0,
+     "detected": 0.7190635451505016
+    }
+   },
+   "Model-Free SR": {
+    "100": {
+     "false_by_nu": 0.5433333333333333,
+     "false_se": 0.02875889556422628,
+     "mean_delay": 42.32283464566929,
+     "se_delay": 3.576085385989055,
+     "detected_se": 0.0,
+     "runs": 127,
+     "bound": 1.2,
+     "median_delay": 33.0,
+     "detected": 1.0
+    },
+    "1000": {
+     "false_by_nu": 0.0033333333333333335,
+     "false_se": 0.003327773140415986,
+     "mean_delay": 178.12040133779263,
+     "se_delay": 5.454879871468761,
+     "detected_se": 0.02700081374222021,
+     "runs": 299,
+     "bound": 0.12,
+     "median_delay": 189.0,
+     "detected": 0.6789297658862876
+    }
+   },
+   "Q Known CUSUM": {
+    "100": {
+     "false_by_nu": 0.0,
+     "false_se": 0.0,
+     "mean_delay": 38.27181208053691,
+     "se_delay": 1.5126332592562128,
+     "detected_se": 0.0,
+     "runs": 298,
+     "bound": 1.2,
+     "median_delay": 35.0,
+     "detected": 1.0
+    },
+    "1000": {
+     "false_by_nu": 0.0,
+     "false_se": 0.0,
+     "mean_delay": 55.862876254180605,
+     "se_delay": 1.8293917978165068,
+     "detected_se": 0.0,
+     "runs": 299,
+     "bound": 0.12,
+     "median_delay": 52.0,
+     "detected": 1.0
+    }
+   },
+   "Surrogate CUSUM": {
+    "100": {
+     "false_by_nu": 0.02,
+     "false_se": 0.00808290376865476,
+     "mean_delay": 128.49488054607508,
+     "se_delay": 5.298130876014875,
+     "detected_se": 0.018710608427816598,
+     "runs": 293,
+     "bound": 1.2,
+     "median_delay": 121.0,
+     "detected": 0.8839590443686007
+    },
+    "1000": {
+     "false_by_nu": 0.0,
+     "false_se": 0.0,
+     "mean_delay": 220.39666666666668,
+     "se_delay": 4.925240201677627,
+     "detected_se": 0.028430552163056847,
+     "runs": 300,
+     "bound": 0.12,
+     "median_delay": Infinity,
+     "detected": 0.41333333333333333
+    }
+   },
+   "Model-Free CUSUM": {
+    "100": {
+     "false_by_nu": 0.0033333333333333335,
+     "false_se": 0.003327773140415986,
+     "mean_delay": 210.81,
+     "se_delay": 5.09418337286197,
+     "detected_se": 0.02883606281236255,
+     "runs": 300,
+     "bound": 1.2,
+     "median_delay": Infinity,
+     "detected": 0.4766666666666667
+    },
+    "1000": {
+     "false_by_nu": 0.0,
+     "false_se": 0.0,
+     "mean_delay": 257.0133333333333,
+     "se_delay": 3.26336706835391,
+     "detected_se": 0.022800259907550437,
+     "runs": 300,
+     "bound": 0.12,
+     "median_delay": Infinity,
+     "detected": 0.19333333333333333
+    }
+   }
+  },
+  "Open-Weight Swap": {
+   "Q Known SR": {
+    "100": {
+     "false_by_nu": 1.0,
+     "false_se": 0.0,
+     "mean_delay": 2.053231939163498,
+     "se_delay": 0.08846438667182895,
+     "detected_se": 0.0,
+     "runs": 263,
+     "bound": 1.2,
+     "median_delay": 2.0,
+     "detected": 1.0
+    },
+    "1000": {
+     "false_by_nu": 0.0,
+     "false_se": 0.0,
+     "mean_delay": 2.35472972972973,
+     "se_delay": 0.09401180825497096,
+     "detected_se": 0.0,
+     "runs": 296,
+     "bound": 0.12,
+     "median_delay": 2.0,
+     "detected": 1.0
+    }
+   },
+   "Surrogate SR": {
+    "100": {
+     "false_by_nu": 0.41,
+     "false_se": 0.02839600910926276,
+     "mean_delay": 265.05056179775283,
+     "se_delay": 4.419629181497371,
+     "detected_se": 0.02017696954145325,
+     "runs": 178,
+     "bound": 1.2,
+     "median_delay": Infinity,
+     "detected": 0.07865168539325842
+    },
+    "1000": {
+     "false_by_nu": 0.04666666666666667,
+     "false_se": 0.012177696674506895,
+     "mean_delay": 280.0,
+     "se_delay": 0.0,
+     "detected_se": 0.0,
+     "runs": 293,
+     "bound": 0.12,
+     "median_delay": Infinity,
+     "detected": 0.0
+    }
+   },
+   "Model-Free SR": {
+    "100": {
+     "false_by_nu": 0.6,
+     "false_se": 0.0282842712474619,
+     "mean_delay": 2.0833333333333335,
+     "se_delay": 0.13626170211027128,
+     "detected_se": 0.0,
+     "runs": 96,
+     "bound": 1.2,
+     "median_delay": 2.0,
+     "detected": 1.0
+    },
+    "1000": {
+     "false_by_nu": 0.023333333333333334,
+     "false_se": 0.008715673408461504,
+     "mean_delay": 2.9793103448275864,
+     "se_delay": 0.12444247996779126,
+     "detected_se": 0.0,
+     "runs": 290,
+     "bound": 0.12,
+     "median_delay": 2.0,
+     "detected": 1.0
+    }
+   },
+   "Q Known CUSUM": {
+    "100": {
+     "false_by_nu": 0.0,
+     "false_se": 0.0,
+     "mean_delay": 2.1634980988593155,
+     "se_delay": 0.0936222368709192,
+     "detected_se": 0.0,
+     "runs": 263,
+     "bound": 1.2,
+     "median_delay": 2.0,
+     "detected": 1.0
+    },
+    "1000": {
+     "false_by_nu": 0.0,
+     "false_se": 0.0,
+     "mean_delay": 2.412751677852349,
+     "se_delay": 0.09915875240935361,
+     "detected_se": 0.0,
+     "runs": 298,
+     "bound": 0.12,
+     "median_delay": 2.0,
+     "detected": 1.0
+    }
+   },
+   "Surrogate CUSUM": {
+    "100": {
+     "false_by_nu": 0.02666666666666667,
+     "false_se": 0.009301533127313934,
+     "mean_delay": 279.7054794520548,
+     "se_delay": 0.29452054794520555,
+     "detected_se": 0.003418788365350183,
+     "runs": 292,
+     "bound": 1.2,
+     "median_delay": Infinity,
+     "detected": 0.003424657534246575
+    },
+    "1000": {
+     "false_by_nu": 0.0,
+     "false_se": 0.0,
+     "mean_delay": 280.0,
+     "se_delay": 0.0,
+     "detected_se": 0.0,
+     "runs": 299,
+     "bound": 0.12,
+     "median_delay": Infinity,
+     "detected": 0.0
+    }
+   },
+   "Model-Free CUSUM": {
+    "100": {
+     "false_by_nu": 0.013333333333333334,
+     "false_se": 0.006622073078111707,
+     "mean_delay": 3.1462585034013606,
+     "se_delay": 0.1277894345694703,
+     "detected_se": 0.0,
+     "runs": 294,
+     "bound": 1.2,
+     "median_delay": 3.0,
+     "detected": 1.0
+    },
+    "1000": {
+     "false_by_nu": 0.0,
+     "false_se": 0.0,
+     "mean_delay": 4.228187919463087,
+     "se_delay": 0.13011866102399014,
+     "detected_se": 0.0,
+     "runs": 298,
+     "bound": 0.12,
+     "median_delay": 4.0,
+     "detected": 1.0
+    }
+   }
+  }
+ },
+ "nu": 120
+}

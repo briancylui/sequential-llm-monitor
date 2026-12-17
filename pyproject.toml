@@ -1,0 +1,28 @@
+[project]
+name = "modelwatch"
+version = "0.1.0"
+description = "Model identification and change detection of LLM inference with confidence sequences and e-detectors"
+requires-python = ">=3.11"
+dependencies = [
+  "numpy>=1.26",
+  "scipy>=1.12",
+  "matplotlib>=3.8",
+  "torch>=2.3",
+  "transformers>=4.44",
+  "accelerate>=0.30",
+  "plotly>=5.20",
+  "kaleido>=0.2",
+  "openai>=1.30",
+  "python-dotenv>=1.0",
+  "pytest>=8",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

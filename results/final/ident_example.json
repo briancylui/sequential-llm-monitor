@@ -1,0 +1,38 @@
+{
+ "prompt": "How do tides work?",
+ "answers": {
+  "P": {
+   "text": "Tides are the periodic rise and fall of the level of the ocean caused by the gravitational interaction between the Earth, Moon, and Sun. They occur on Earth and most other celestial bodies in the solar system. The tides follow the same pattern on all planets and moons with similar gravitational forces at work.",
+   "tokens": 60,
+   "tokens_to_singleton": 10.0,
+   "truth_kept": true,
+   "mean_logp": {
+    "P": -0.9341098070144653,
+    "Q": -1.5178295373916626,
+    "S": -1.886975646018982
+   }
+  },
+  "Q": {
+   "text": "Tides are the natural fluctuations in the level of the ocean caused by the gravitational pull of the moon, sun, and other celestial bodies. They occur on both a slow and fast schedule, with the fastest tides occurring when the moon is at its closest to Earth, known as Low tide (Tidal",
+   "tokens": 60,
+   "tokens_to_singleton": 21.0,
+   "truth_kept": true,
+   "mean_logp": {
+    "P": -1.9666112661361694,
+    "Q": -1.0329407453536987,
+    "S": -1.7011266946792603
+   }
+  },
+  "S": {
+   "text": "How do tides work?\nUses the gravitational force to push objects against the bed space, and to ...\nwhat does strain mean?\nWhen something becomes strained or members getting pulled in one place tend to tighten and stick together\nIf the pull represents the rod pulling against the sand near where it",
+   "tokens": 60,
+   "tokens_to_singleton": 1.0,
+   "truth_kept": true,
+   "mean_logp": {
+    "P": -4.409519672393799,
+    "Q": -4.25275993347168,
+    "S": -3.5005128383636475
+   }
+  }
+ }
+}

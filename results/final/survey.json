@@ -1,0 +1,51 @@
+{
+ "models": 475,
+ "logprobs": 167,
+ "top_logprobs": 167,
+ "by_developer": {
+  "Google": {
+   "models": 52,
+   "top_logprobs": 6
+  },
+  "Meta": {
+   "models": 18,
+   "top_logprobs": 6
+  },
+  "Qwen": {
+   "models": 47,
+   "top_logprobs": 38
+  },
+  "Z.ai": {
+   "models": 22,
+   "top_logprobs": 12
+  },
+  "Mistral": {
+   "models": 19,
+   "top_logprobs": 4
+  },
+  "OpenAI": {
+   "models": 99,
+   "top_logprobs": 14
+  },
+  "Anthropic": {
+   "models": 34,
+   "top_logprobs": 0
+  },
+  "DeepSeek": {
+   "models": 18,
+   "top_logprobs": 9
+  },
+  "NVIDIA": {
+   "models": 10,
+   "top_logprobs": 3
+  },
+  "xAI": {
+   "models": 9,
+   "top_logprobs": 9
+  }
+ },
+ "image_input": 349,
+ "image_input_top_logprobs": 107,
+ "image_output": 15,
+ "image_output_top_logprobs": 5
+}
