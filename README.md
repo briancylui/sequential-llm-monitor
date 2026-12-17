@@ -48,9 +48,9 @@ downloaded open weights, apart from the optional nanoGPT training step.
 These steps need only `results/final/` and run in seconds:
 
 ```bash
-python experiments/summary_figs.py         # Figures 5-7 (identification, detection, live APIs)
+python experiments/summary_figs.py         # Figures 6-8 (identification, detection, live APIs)
 python experiments/make_tables.py          # Appendix tables (validity, delay, growth, unknown reference, APIs)
-python experiments/distance_sim.py --plot  # Figure 8 (cost and false alarms against model distance)
+python experiments/distance_sim.py --plot  # Figure 9 (power and false alarms against model separation)
 ```
 
 ## Reproduce everything from scratch
@@ -72,7 +72,7 @@ python experiments/distance_sim.py --plot  # Figure 8 (cost and false alarms aga
    python experiments/collect_api.py logprob --model meta-llama/llama-3.1-8b-instruct --n 50 --provider HOST  # pin one host
    python experiments/survey_logprobs.py                  # OpenRouter catalogue survey (Figure 3)
    python experiments/collect_many.py pilot && python experiments/collect_many.py retry
-   python experiments/collect_many.py full --n 50         # 67 API models (Appendix D)
+   python experiments/collect_many.py full --n 50         # 67 API models (Appendix C)
    ```
 
 3. **Analysis** (Monte Carlo summaries with MCSE):
@@ -85,9 +85,9 @@ python experiments/distance_sim.py --plot  # Figure 8 (cost and false alarms aga
    python experiments/analyze_many.py      # delays across 67 API models
    python experiments/distance_sim.py      # difficulty against model distance
    python experiments/delay_bound_sim.py   # worst-case delay against the Lecture 9 bound
-   python experiments/delay_scaling_sim.py # delay against A and 1/g
-   python experiments/access_example.py    # Figure 4 (local against live-API access)
-   python experiments/canary_example.py    # Table 4 (a first-token canary)
+   python experiments/delay_scaling_sim.py # delay against A and 1/g (not in the final paper)
+   python experiments/access_example.py    # Figure 4 (local against live-API access, first-token canary)
+   python experiments/canary_example.py    # first-token canary averages (used by Figure 4)
    ```
 
    then the three commands of the previous section.
@@ -99,10 +99,10 @@ python experiments/distance_sim.py --plot  # Figure 8 (cost and false alarms aga
 | Figure 2 | `final_theory.py` | `results/final/figures/hero.pdf` |
 | Figure 3 | `survey_logprobs.py` | `results/final/figures/survey.pdf` |
 | Figure 4 | `access_example.py` | `results/figures/access_example.pdf` |
-| Figures 5-7 | `summary_figs.py` | `results/figures/{ident,detect,api}_summary.pdf` |
-| Figure 8 | `distance_sim.py` | `results/figures/distance.pdf` |
-| Appendix figures | `final_mc.py`, `final_theory.py`, `delay_bound_sim.py`, `delay_scaling_sim.py`, `analyze_many.py` | `results/final/figures/`, `results/figures/` |
-| Tables | `make_tables.py`, `ident_variants.py`, `canary_example.py` | `results/tables/*.tex` |
+| Figures 6-8 | `summary_figs.py` | `results/figures/{ident,detect,api}_summary.pdf` |
+| Figure 9 | `distance_sim.py` | `results/figures/distance.pdf` |
+| Appendix figures | `final_mc.py`, `final_theory.py`, `delay_bound_sim.py` | `results/final/figures/`, `results/figures/` |
+| Tables | `make_tables.py`, `ident_variants.py` | `results/tables/*.tex` |
 
 Every reported mean comes with its Monte Carlo standard error over independent
 runs; each figure caption in the paper states the number of runs.

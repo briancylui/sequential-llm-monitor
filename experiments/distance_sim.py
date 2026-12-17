@@ -348,7 +348,14 @@ def figure(syn: dict, real: dict) -> None:
                        xanchor="center", yanchor="middle", textangle=-90,
                        showarrow=False, align="center",
                        font=dict(size=21, color=INK))
-  fig.update_layout(width=870, margin=dict(l=150, r=15, t=40, b=20))
+  # Column headers: identification on the left, change detection on the right.
+  for text, x in (("<b>Model Identification</b>", 0.225),
+                  ("<b>Change Detection</b>", 0.775)):
+    fig.add_annotation(text=text, xref="paper", yref="paper", x=x, y=1.075,
+                       xanchor="center", yanchor="bottom", showarrow=False,
+                       font=dict(size=25, color=INK))
+  fig.update_layout(width=870, height=670,
+                    margin=dict(l=150, r=15, t=95, b=20))
   fig.write_image(FIG)
 
 

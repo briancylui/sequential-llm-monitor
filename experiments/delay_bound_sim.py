@@ -196,10 +196,10 @@ def figure(res: dict) -> None:
   fig.update_yaxes(title_text="Delay × g / log A", gridcolor=GRID,
                    linecolor=INK2, rangemode="tozero", row=1, col=2)
   fig.update_layout(
-      width=1000, height=540, template="plotly_white",
+      width=1000, height=600, template="plotly_white",
       font={"family": "Helvetica, Arial, sans-serif", "size": 24, "color": INK},
       margin={"l": 70, "r": 20, "t": 40, "b": 20},
-      legend={"orientation": "h", "x": 0.5, "xanchor": "center", "y": -0.24,
+      legend={"orientation": "h", "x": 0.5, "xanchor": "center", "y": -0.36,
               "yanchor": "top", "font": {"size": 22},
               "entrywidth": 330})
   fig.update_annotations(font={"size": 24})
