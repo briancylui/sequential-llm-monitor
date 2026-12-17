@@ -289,7 +289,7 @@ def api_figure() -> None:
   # order, delays; the model gap against call noise comes last.
   fig = make_subplots(rows=1, cols=4, subplot_titles=(
       "(a) False Alarms ÷ Bound", "(b) Delay vs Second Order",
-      "(c) Delay After Switch", "(d) KL Rate vs Noise"))
+      "(c) Delay After Switch", "(d) KL(Q‖P) vs Noise"))
   # Panel (d): KL rate of each change (the Q-known growth, KL(Q || P) on the
   # top-20 buckets, averaged over canaries) against the per-call KL noise of
   # the pre-change models (90th percentile, the larger of the two).
@@ -308,7 +308,7 @@ def api_figure() -> None:
   fig.update_xaxes(type="log", range=[-3, 1.1],
                    tickvals=[1e-3, 0.1, 10],
                    ticktext=["0.001", "0.1", "10"], tickangle=0,
-                   title_text="KL Rate (Nats/Call)", title_font={"size": 21},
+                   title_text="KL(Q‖P), Nats/Call", title_font={"size": 21},
                    row=1, col=4)
   fig.update_yaxes(tickvals=[0, 1, 2], ticktext=["(1)", "(2)", "(3)"],
                    range=[2.8, -0.6], row=1, col=4)
