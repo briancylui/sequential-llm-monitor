@@ -57,13 +57,13 @@ def main() -> None:
   words, probs = local_scores()
   fig = make_subplots(
       rows=1, cols=2, column_widths=[0.55, 0.45], horizontal_spacing=0.16,
-      subplot_titles=("<b>Local Model</b><br>Any Text, Every Token",
-                      "<b>Live APIs</b><br>First Token of Own Reply Only"))
+      subplot_titles=("<b>Local model</b><br>Any text, every token",
+                      "<b>Live APIs</b><br>First token of own reply only"))
   x = list(range(len(words)))
   for name, colour, symbol in (("P", P_COL, "circle"),
                                ("Q", Q_COL, "square")):
     fig.add_scatter(x=x, y=probs[name], mode="lines+markers",
-                    name=f"{'GPT-2 Medium' if name == 'P' else 'GPT-2 Small'}"
+                    name=f"{'GPT-2 medium' if name == 'P' else 'GPT-2 small'}"
                     f" ({name})",
                     line={"color": colour, "width": 2.5},
                     marker={"symbol": symbol, "size": 12, "color": colour,
@@ -95,7 +95,7 @@ def main() -> None:
                 showlegend=False, row=1, col=2)
   fig.update_xaxes(range=[0, 1], tickvals=[0, 0.5, 1],
                    ticktext=["0", "0.5", "1"],
-                   title_text="First-Token Probability", row=1, col=2)
+                   title_text="First-token probability", row=1, col=2)
   fig.update_yaxes(autorange="reversed", tickfont={"size": 22},
                    showgrid=False, row=1, col=2)
   fig.update_layout(

@@ -151,14 +151,14 @@ def figure(res: dict) -> None:
   g = np.array([r["g"] for r in rows])
   x = 1 / g
   fig = make_subplots(rows=1, cols=2, horizontal_spacing=0.12, subplot_titles=(
-      "e-SR Delay by Change Time",
-      "Worst-Case Delay Relative to log A / g"))
+      "e-SR delay by change time",
+      "Worst-case delay relative to log A / g"))
 
   def bound_lines(scale: np.ndarray, col: int, legend: bool) -> None:
     for key, name, dash, color in (
-        ("lecture_bound", "Lecture 9 Bound", "solid", INK),
+        ("lecture_bound", "Lecture 9 bound", "solid", INK),
         ("info_clock_bound", "Bound of Theorem 9", "dash", INK2),
-        ("first_order", "First-Order Term log A/g", "dot", INK2)):
+        ("first_order", "First-order term log A/g", "dot", INK2)):
       fig.add_scatter(x=x, y=np.array([r[key] for r in rows]) * scale,
                       mode="lines", name=name, showlegend=legend,
                       line={"color": color, "dash": dash, "width": 2.5},
@@ -170,14 +170,14 @@ def figure(res: dict) -> None:
     e = np.array([r[f"sr_{nu}"]["mcse"] for r in rows])
     fig.add_scatter(x=x, y=m, error_y={"type": "data", "array": 2 * e,
                                        "color": color, "thickness": 1.5},
-                    mode="lines+markers", name=f"e-SR, Change Time {nu}",
+                    mode="lines+markers", name=f"e-SR, change time {nu}",
                     line={"color": color, "width": 2}, marker={"size": 8},
                     row=1, col=1)
   scale = g / np.log(A)
   bound_lines(scale, 2, False)
-  for rule, name, color, symbol in (("sr", "e-SR, Worst Case", "#111c4e",
+  for rule, name, color, symbol in (("sr", "e-SR, worst case", "#111c4e",
                                      "diamond"),
-                                    ("cusum", "e-CUSUM, Worst Case", ORANGE,
+                                    ("cusum", "e-CUSUM, worst case", ORANGE,
                                      "square")):
     m = np.array([r[f"{rule}_sup"]["mean"] for r in rows])
     e = np.array([r[f"{rule}_sup"]["mcse"] for r in rows])
@@ -189,9 +189,9 @@ def figure(res: dict) -> None:
                     marker={"size": 9, "symbol": symbol}, row=1, col=2)
   for col in (1, 2):
     fig.update_xaxes(type="log", dtick=1,
-                     title_text="1 / KL(Q‖P), Tokens Per Nat",
+                     title_text="1 / KL(Q‖P), tokens per nat",
                      gridcolor=GRID, linecolor=INK2, row=1, col=col)
-  fig.update_yaxes(type="log", title_text="Tokens After the Change",
+  fig.update_yaxes(type="log", title_text="Tokens after the change",
                    gridcolor=GRID, linecolor=INK2, dtick=1, row=1, col=1)
   fig.update_yaxes(title_text="Delay × g / log A", gridcolor=GRID,
                    linecolor=INK2, rangemode="tozero", row=1, col=2)

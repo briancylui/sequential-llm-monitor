@@ -347,9 +347,9 @@ def fig_dist() -> None:
   alt, null = load("nano", "alt"), load("nano", "null")
   fig = make_subplots(
       rows=1, cols=2, horizontal_spacing=0.15,
-      subplot_titles=("Detection Delay, 256 Runs",
-                      "False Alarms, 256 No-Change Runs"))
-  names = (("Q Known", "Q Known", BLUE),
+      subplot_titles=("Detection delay, 256 runs",
+                      "False alarms, 256 no-change runs"))
+  names = (("Q Known", "Q known", BLUE),
            ("Q Known, Top-20", "Top-20", VIOLET),
            ("Surrogate", "Surrogate", ORANGE),
            ("Model-Free Tilt", "Tilt", AQUA))
@@ -380,11 +380,11 @@ def fig_dist() -> None:
                   name="Bound m / A", line=dict(color=INK, width=3,
                                                 dash="dash"), row=1, col=2)
   ticks = [3, 10, 30, 100, 300]
-  fig.update_yaxes(title_text="Delay (Characters)",
+  fig.update_yaxes(title_text="Delay (characters)",
                    tickvals=np.log10(ticks).tolist(),
                    ticktext=[str(v) for v in ticks], row=1, col=1)
-  fig.update_xaxes(title_text="m (Characters)", row=1, col=2)
-  fig.update_yaxes(title_text="Share Of Runs With T ≤ m", row=1, col=2,
+  fig.update_xaxes(title_text="m (characters)", row=1, col=2)
+  fig.update_yaxes(title_text="Share of runs with T ≤ m", row=1, col=2,
                    range=[0, 0.32])
   style(fig, 900, 560, top=60)
   fig.update_layout(margin=dict(b=150),

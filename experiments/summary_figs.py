@@ -89,15 +89,15 @@ def legend(fig, settings, bound_label) -> None:
 
 def ident_figure() -> None:
   res = json.loads((RES / "ident_variants.json").read_text())
-  bets = (("Oracle", "Oracle*"), ("Bayes mixture", "Bayes Mixture"),
-          ("Plug-in", "Plug-In"), ("Hedged plug-in", "Hedged Plug-In"),
-          ("Per-token mixture", "Per-Token Mix."))
+  bets = (("Oracle", "Oracle*"), ("Bayes mixture", "Bayes mixture"),
+          ("Plug-in", "Plug-in"), ("Hedged plug-in", "Hedged plug-in"),
+          ("Per-token mixture", "Per-token mix."))
   local = tuple((f"{k}_null", n, c, s) for k, n, c, s in LOCAL)
   fig = make_subplots(rows=1, cols=3, column_widths=[0.34, 0.34, 0.32],
                       horizontal_spacing=0.05, shared_yaxes=False,
-                      subplot_titles=("Local Models",
+                      subplot_titles=("Local models",
                                       "Remote APIs",
-                                      "Coverage, Bayes Mixture"))
+                                      "Coverage, Bayes mixture"))
   for col, settings in ((1, local), (2, REMOTE)):
     offsets = np.linspace(-0.22, 0.22, len(settings))
     fig.add_hrect(y0=0.5, y1=1.5, fillcolor=BAND, line_width=0,
@@ -120,8 +120,8 @@ def ident_figure() -> None:
               font={"size": 17, "color": colour}, row=1, col=col)
     fig.update_xaxes(type="log", tickvals=[3, 10, 30, 100],
                      range=[np.log10(2.5), np.log10(110)],
-                     title_text="Time to Identification ("
-                     + ("Tokens" if col == 1 else "Calls") + ")",
+                     title_text="Time to identification ("
+                     + ("tokens" if col == 1 else "calls") + ")",
                      title_font={"size": 21}, row=1, col=col)
     fig.update_yaxes(tickvals=list(range(len(bets))),
                      ticktext=[n for _, n in bets] if col == 1 else
@@ -136,7 +136,7 @@ def ident_figure() -> None:
   fig.add_vline(x=95, line={"color": BOUND, "width": 3, "dash": "dash"},
                 row=1, col=3)
   fig.update_xaxes(range=[90, 101.5], tickvals=[90, 95, 100],
-                   title_text="Runs Keeping the Truth (%)",
+                   title_text="Runs keeping the truth (%)",
                    title_font={"size": 21}, row=1, col=3)
   fig.update_yaxes(tickvals=list(range(len(rows))),
                    ticktext=[n for _, n, _, _ in rows], side="right",
@@ -151,14 +151,14 @@ def detect_figure() -> None:
   v, d, u = mc["validity"], mc["delays"], mc["unify"]
   fig = make_subplots(rows=1, cols=3, column_widths=[0.36, 0.3, 0.34],
                       horizontal_spacing=0.13, subplot_titles=(
-                          "False Alarms ÷ Bound",
-                          "Delay vs Second Order",
-                          "Unknown Reference"))
-  detectors = (("Q Known e-SR", "Q Known, e-SR"),
-               ("Q Known e-CUSUM", "Q Known, e-CUSUM"),
+                          "False alarms ÷ bound",
+                          "Delay vs second order",
+                          "Unknown reference"))
+  detectors = (("Q Known e-SR", "Q known, e-SR"),
+               ("Q Known e-CUSUM", "Q known, e-CUSUM"),
                ("Surrogate e-SR", "Surrogate, e-SR"),
-               ("Model-Free Tilt e-SR", "Model-Free Tilt"),
-               ("Naive I.I.D. Unigram e-SR", "Naive Unigram"))
+               ("Model-Free Tilt e-SR", "Model-free tilt"),
+               ("Naive I.I.D. Unigram e-SR", "Naive unigram"))
   cap = 1.6
   offsets = (-0.22, 0.0, 0.22)
   fig.add_vrect(x0=0, x1=1, fillcolor=PASS, line_width=0, row=1, col=1, exclude_empty_subplots=False)
@@ -190,10 +190,10 @@ def detect_figure() -> None:
   fig.add_vline(x=1, line={"color": BOUND, "width": 3, "dash": "dash"},
                 row=1, col=1)
   fig.update_xaxes(range=[0, cap + 0.08], tickvals=[0, 0.5, 1, 1.5],
-                   title_text="Rate ÷ Bound", title_font={"size": 21},
+                   title_text="Rate ÷ bound", title_font={"size": 21},
                    row=1, col=1)
   fig.update_yaxes(tickvals=list(range(len(detectors) + 1)),
-                   ticktext=[n for _, n in detectors] + ["<b>Identify-then-</b><br><b>Detect</b>"],
+                   ticktext=[n for _, n in detectors] + ["<b>Identify-then-</b><br><b>detect</b>"],
                    range=[5.6, -0.6], row=1, col=1)
 
   keys = ("Q Known e-SR", "Q Known, Top-20 e-SR", "Q Known, Top-5 e-SR",
@@ -234,16 +234,16 @@ def detect_figure() -> None:
                      row=1, col=2)
   fig.update_xaxes(type="log", range=[1, np.log10(hi)],
                    tickvals=[10, 30, 100, 300],
-                   title_text="log A/ĝ + v̂/ĝ² + 1 (Tokens)",
+                   title_text="log A/ĝ + v̂/ĝ² + 1 (tokens)",
                    title_font={"size": 21}, row=1, col=2)
   fig.update_yaxes(type="log", range=[1, np.log10(hi)], showgrid=True,
                    tickvals=[10, 30, 100],
-                   title_text="Mean Delay (Tokens)", title_standoff=2,
+                   title_text="Mean delay (tokens)", title_standoff=2,
                    title_font={"size": 21},
                    row=1, col=2)
 
-  rules = (("Oracle", "Oracle"), ("P Known", "P Known"),
-           ("P Unknown", "<b>Identify-then-</b><br><b>Detect</b>"),
+  rules = (("Oracle", "Oracle"), ("P Known", "P known"),
+           ("P Unknown", "<b>Identify-then-</b><br><b>detect</b>"),
            ("Infimum", "Infimum"))
   fig.add_hrect(y0=1.5, y1=2.5, fillcolor=OURS, line_width=0,
                 row=1, col=3, exclude_empty_subplots=False)
@@ -259,7 +259,7 @@ def detect_figure() -> None:
                            showarrow=False, xanchor="left", xshift=6,
                            font={"size": 18, "color": colour}, row=1, col=3)
   fig.update_xaxes(range=[0, 135], tickvals=[0, 50, 100],
-                   title_text="Mean Delay (Tokens)", title_font={"size": 21},
+                   title_text="Mean delay (tokens)", title_font={"size": 21},
                    row=1, col=3)
   fig.update_yaxes(tickvals=list(range(len(rules))),
                    ticktext=[n for _, n in rules], range=[3.6, -0.6],
@@ -281,15 +281,15 @@ def api_figure() -> None:
   """Live APIs: call noise against model gaps, false alarms and delays."""
   res = json.loads((RES / "api.json").read_text())
   # Post-change model of each scenario, coloured as in the other figures.
-  scenarios = (("Version Update", "(1) Version Update", "#4D4D4D", "diamond"),
-               ("Cheaper Model", "(2) Cheaper Model", "#8C6D31", "square"),
-               ("Open-Weight Swap", "(3) Open-Weight Swap", "#0072B2",
+  scenarios = (("Version Update", "(1) Version update", "#4D4D4D", "diamond"),
+               ("Cheaper Model", "(2) Cheaper model", "#8C6D31", "square"),
+               ("Open-Weight Swap", "(3) Open-weight swap", "#0072B2",
                 "circle"))
   # Panel order follows Figure 6: false alarms, delay against second
   # order, delays; the model gap against call noise comes last.
   fig = make_subplots(rows=1, cols=4, subplot_titles=(
-      "(a) False Alarms ÷ Bound", "(b) Delay vs Second Order",
-      "(c) Delay After Switch", "(d) KL(Q‖P) vs Noise"))
+      "(a) False alarms ÷ bound", "(b) Delay vs second order",
+      "(c) Delay after switch", "(d) KL(Q‖P) vs noise"))
   # Panel (d): KL rate of each change (the Q-known growth, KL(Q || P) on the
   # top-20 buckets, averaged over canaries) against the per-call KL noise of
   # the pre-change models (90th percentile, the larger of the two).
@@ -302,19 +302,19 @@ def api_figure() -> None:
     dot(fig, so[sc]["Q Known"]["g"], j, colour, symbol, col=4)
   fig.add_vline(x=noise, line={"color": BOUND, "width": 3, "dash": "dash"},
                 row=1, col=4)
-  fig.add_annotation(x=np.log10(noise), y=2.55, text="Call<br>Noise",
+  fig.add_annotation(x=np.log10(noise), y=2.55, text="Call<br>noise",
                      showarrow=False, xanchor="right", xshift=-6,
                      font={"size": 18, "color": INK2}, row=1, col=4)
   fig.update_xaxes(type="log", range=[-3, 1.1],
                    tickvals=[1e-3, 0.1, 10],
                    ticktext=["0.001", "0.1", "10"], tickangle=0,
-                   title_text="KL(Q‖P), Nats/Call", title_font={"size": 21},
+                   title_text="KL(Q‖P), nats/call", title_font={"size": 21},
                    row=1, col=4)
   fig.update_yaxes(tickvals=[0, 1, 2], ticktext=["(1)", "(2)", "(3)"],
                    range=[2.8, -0.6], row=1, col=4)
   # Panels 2 and 3: e-SR at A = 1000, by e-value and scenario.
-  detectors = (("Q Known SR", "Q Known"), ("Surrogate SR", "Surrogate"),
-               ("Model-Free SR", "Model-Free Tilt"))
+  detectors = (("Q Known SR", "Q known"), ("Surrogate SR", "Surrogate"),
+               ("Model-Free SR", "Model-free tilt"))
   offsets = (-0.22, 0.0, 0.22)
   fig.add_vrect(x0=0, x1=1, fillcolor=PASS, line_width=0, row=1, col=1,
                 exclude_empty_subplots=False)
@@ -337,11 +337,11 @@ def api_figure() -> None:
   fig.add_vline(x=1, line={"color": BOUND, "width": 3, "dash": "dash"},
                 row=1, col=1)
   fig.update_xaxes(range=[0, 1.3], tickvals=[0, 0.5, 1],
-                   title_text="Rate ÷ Bound m/A", title_font={"size": 21},
+                   title_text="Rate ÷ bound m/A", title_font={"size": 21},
                    row=1, col=1)
   fig.update_xaxes(type="log", range=[0, np.log10(400)],
                    tickvals=[1, 10, 100],
-                   title_text="Mean Delay (Calls)", title_font={"size": 21},
+                   title_text="Mean delay (calls)", title_font={"size": 21},
                    row=1, col=3)
   for col in (1, 3):
     fig.update_yaxes(tickvals=[0, 1, 2],
@@ -382,7 +382,7 @@ def api_figure() -> None:
   for _, name, colour, symbol in scenarios:
     fig.add_scatter(x=[None], y=[None], mode="markers", name=name,
                     marker={"symbol": symbol, "size": 14, "color": colour})
-  fig.add_scatter(x=[None], y=[None], mode="lines", name="Noise or Bound",
+  fig.add_scatter(x=[None], y=[None], mode="lines", name="Noise or bound",
                   line={"color": BOUND, "width": 3, "dash": "dash"})
   style(fig, 1450, 500)
   fig.update_layout(font={"size": 27},

@@ -74,17 +74,17 @@ def figure(res: dict) -> None:
   """Share of catalogue models that declare top-k log-probabilities."""
   rows = sorted(res["by_developer"].items(),
                 key=lambda kv: kv[1]["top_logprobs"] / kv[1]["models"])
-  rows.append(("All Models", {"models": res["models"],
+  rows.append(("All models", {"models": res["models"],
                               "top_logprobs": res["top_logprobs"]}))
   names = [k for k, _ in rows]
   share = [100 * v["top_logprobs"] / v["models"] for _, v in rows]
   text = [f"{v['top_logprobs']} / {v['models']}" for _, v in rows]
-  colors = [INK2 if k == "All Models" else ramp(v, 0, 100)
+  colors = [INK2 if k == "All models" else ramp(v, 0, 100)
             for k, v in zip(names, share)]
   fig = go.Figure(go.Bar(y=names, x=share, orientation="h", text=text,
                          textposition="outside", marker_color=colors,
                          cliponaxis=False))
-  fig.update_xaxes(title_text="Declaring Top-k (%)",
+  fig.update_xaxes(title_text="Declaring top-k (%)",
                    range=[0, 135], gridcolor=GRID, tickvals=[0, 25, 50, 75,
                                                              100])
   fig.update_yaxes(linecolor=INK2)

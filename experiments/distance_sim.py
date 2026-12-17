@@ -245,10 +245,10 @@ def figure(syn: dict, real: dict) -> None:
   """
   fig = make_subplots(
       rows=2, cols=2, horizontal_spacing=0.1, vertical_spacing=0.17,
-      subplot_titles=("Time to Identification (Tokens)",
-                      "Detection Delay (Tokens)",
-                      "Coverage (Guarantee ≥ 1 − α)",
-                      "ARL ÷ A (Guarantee ≥ 1)"))
+      subplot_titles=("Time to identification (tokens)",
+                      "Detection delay (tokens)",
+                      "Coverage (guarantee ≥ 1 − α)",
+                      "ARL ÷ A (guarantee ≥ 1)"))
   # Shared style with the summary figures: dashed navy guarantee, green
   # region where it holds, red where it fails; black diamonds for real models.
   bound = dict(color="#1F3A93", width=3, dash="dash")
@@ -282,12 +282,12 @@ def figure(syn: dict, real: dict) -> None:
             if r["g"] > 0 and r["sr"]["censored"] == 0]
     fig.add_scatter(x=[1 / r["kl"] for r in rows],
                     y=[r["sr"]["mean"] for r in rows], mode="markers",
-                    name="67 API Models (Pairs), e-SR",
+                    name="67 API models (pairs), e-SR",
                     marker=dict(color="#9aa5b1", size=4, opacity=0.35),
                     row=1, col=2)
   grid = np.geomspace(0.05, 1.2 * xd.max(), 50)
   fig.add_scatter(x=grid, y=np.log(A) * grid, mode="lines",
-                  name="Budget × Difficulty (First Order)",
+                  name="Budget × difficulty (first order)",
                   line=dict(color=INK2, width=2, dash="dot"), row=1, col=2)
   line(xd, det, "delay_sr", "mean", "Simulation, e-SR", BLUE, "solid", 1, 2,
        True)
@@ -296,7 +296,7 @@ def figure(syn: dict, real: dict) -> None:
   rd = real["detection"]
   fig.add_scatter(x=[1 / d["kl_qp"] for d in rd],
                   y=[d["delay"]["mean"] for d in rd], mode="markers",
-                  name="Real Models", marker=diamond, row=1, col=2)
+                  name="Real models", marker=diamond, row=1, col=2)
   # Identification cost.
   g2 = np.geomspace(0.05, 1.2 * xi.max(), 50)
   fig.add_scatter(x=g2, y=np.log(2 / ALPHA) * g2, mode="lines",
@@ -317,8 +317,8 @@ def figure(syn: dict, real: dict) -> None:
                   y=[d["coverage"]["p"] for d in ri], mode="markers",
                   showlegend=False, marker=diamond, row=2, col=1)
   fig.add_hline(y=1 - ALPHA, line=bound, row=2, col=1)
-  titles = {1: "1 / KL(P‖Q) (Tokens/Nat)",
-            2: "1 / KL(Q‖P) (Tokens/Nat)"}
+  titles = {1: "1 / KL(P‖Q) (tokens/nat)",
+            2: "1 / KL(Q‖P) (tokens/nat)"}
   for r in (1, 2):
     for c in (1, 2):
       fig.update_xaxes(type="log", dtick=1, gridcolor=GRID, linecolor=INK2,
@@ -342,15 +342,15 @@ def figure(syn: dict, real: dict) -> None:
   fig.update_annotations(font=dict(size=23))
   # Row labels: the top row is the cost of a missed or late decision (power,
   # Type II error); the bottom row is the false-alarm guarantee (Type I).
-  for text, y in (("<b>Cost, Power</b><br>Type II Error", 0.80),
-                  ("<b>False Alarms</b><br>Type I Error", 0.20)):
+  for text, y in (("<b>Cost, power</b><br>Type II error", 0.80),
+                  ("<b>False alarms</b><br>Type I error", 0.20)):
     fig.add_annotation(text=text, xref="paper", yref="paper", x=-0.155, y=y,
                        xanchor="center", yanchor="middle", textangle=-90,
                        showarrow=False, align="center",
                        font=dict(size=21, color=INK))
   # Column headers: identification on the left, change detection on the right.
-  for text, x in (("<b>Model Identification</b>", 0.225),
-                  ("<b>Change Detection</b>", 0.775)):
+  for text, x in (("<b>Model identification</b>", 0.225),
+                  ("<b>Change detection</b>", 0.775)):
     fig.add_annotation(text=text, xref="paper", yref="paper", x=x, y=1.075,
                        xanchor="center", yanchor="bottom", showarrow=False,
                        font=dict(size=25, color=INK))

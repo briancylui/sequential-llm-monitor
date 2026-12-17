@@ -129,9 +129,9 @@ def fig_val_loss() -> None:
                          showarrow=False, yshift=30,
                          font=dict(size=26, color=ramp(min(i, 2000), 0, 2000)
                                    if int(i) <= 2000 else INK))
-  fig.update_xaxes(type="log", title_text="Training Iterations",
+  fig.update_xaxes(type="log", title_text="Training iterations",
                    tickvals=[250, 500, 1000, 2000, 4000])
-  fig.update_yaxes(title_text="Nats Per Character",
+  fig.update_yaxes(title_text="Nats per character",
                    range=[0.95, 2.4])
   style(fig, 470, 430)
   fig.update_layout(font=dict(size=24), legend=dict(font=dict(size=24)),
@@ -431,21 +431,21 @@ def fig_hero(stream: int = 12) -> None:
   fig.add_vrect(x0=nu, x1=turn.size, fillcolor="#fbd3d3", opacity=0.35,
                 line_width=0, layer="below")
   fig.add_vline(x=nu, line=dict(color=INK2, dash="dash", width=2))
-  fig.add_annotation(x=nu, y=top - 2.4, text="Switch To The 135M Model",
+  fig.add_annotation(x=nu, y=top - 2.4, text="Switch to the 135M model",
                      showarrow=False, xanchor="left", xshift=8,
                      font=dict(size=15, color=INK))
   fig.add_hline(y=3, line=dict(color=RED, width=2))
-  fig.add_annotation(x=4, y=3, text="Alarm At A = 1000", showarrow=False,
+  fig.add_annotation(x=4, y=3, text="Alarm at A = 1000", showarrow=False,
                      xanchor="left", yshift=14, font=dict(size=15, color=RED))
-  names = {"Q Known": ("Cheaper Model Known", BLUE),
-           "Surrogate": ("Surrogate (A Different Small Model)", ORANGE),
-           "Model-Free Tilt": ("Model-Free (Premium Model Only)", AQUA)}
+  names = {"Q Known": ("Cheaper model known", BLUE),
+           "Surrogate": ("Surrogate (a different small model)", ORANGE),
+           "Model-Free Tilt": ("Model-free (premium model only)", AQUA)}
   for key, (label, col) in names.items():
     path = paths(factors(one)[key], "SR")[0] / np.log(10)
     fig.add_scatter(x=t, y=np.clip(path, -3, cap), mode="lines", name=label,
                     line=dict(color=col, width=2.5))
-  fig.update_xaxes(title_text="Served Token", range=[0, turn.size])
-  fig.update_yaxes(title_text="log<sub>10</sub> e-SR Statistic",
+  fig.update_xaxes(title_text="Served token", range=[0, turn.size])
+  fig.update_yaxes(title_text="log<sub>10</sub> e-SR statistic",
                    range=[-3, top], tickvals=[0, 3, 6, 9])
   style(fig, 900, 420, top=80)
   fig.update_layout(font=dict(size=22), legend=dict(font=dict(size=21)))
