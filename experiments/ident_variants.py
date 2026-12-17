@@ -255,7 +255,7 @@ def write_table(res: dict) -> None:
   kept = []
   for col, _ in TABLE_COLS:
     c = res[col]["Bayes mixture"]["coverage"]
-    # Lemma 6 guarantees coverage of at least 95%; red only if below by
+    # Lemma 1 guarantees coverage of at least 95%; red only if below by
     # more than 2 MCSE.
     colour = "\\bad" if c["p"] + 2 * c["se"] < 0.95 else "\\ok"
     kept.append(f"{colour}{{${100 * c['p']:.1f}\\pm{100 * c['se']:.1f}$}}")

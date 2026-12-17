@@ -5,8 +5,8 @@ tables report in full, so that each result can be read against its
 theoretical bound or threshold at a glance:
 
   ident_summary.pdf   time to a single model by bet, and coverage against
-                      the guarantee 1 - alpha (Lemma 6);
-  detect_summary.pdf  false alarms against the bound m / A (Theorem 1),
+                      the guarantee 1 - alpha (Lemma 1);
+  detect_summary.pdf  false alarms against the bound m / A (Theorem 3),
                       delay against the first-order value log A / g, and
                       the unknown-reference rules (Theorem 10).
 

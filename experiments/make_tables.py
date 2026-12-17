@@ -89,7 +89,7 @@ def table_growth(mc: dict) -> None:
         cells.append(f"\\bnd{{{pm(d[p]['kl'], 2)}}}")
         continue
       gr = d[p][key]["growth"]
-      # Lemma 4(i): no e-value grows faster than KL(q || p).
+      # Lemma 6(i): no e-value grows faster than KL(q || p).
       cells.append(f"{judge(gr['mean'], gr['se'], d[p]['kl']['mean'])}"
                    f"{{{pm(gr, 2)}}}")
     lines.append(f"{label} & " + " & ".join(cells) + r"\\")
